@@ -1,0 +1,4 @@
+"target","n_hallmark_fdr05","ifng_response_NES","ifng_response_FDR","ifna_response_NES","ifna_response_FDR","n_genes_down_for_go","n_go_down_fdr05","top_go_down","n_genes_up_for_go","n_go_up_fdr05","top_go_up"
+"IFNGR1",22,-2.77414905085075,8.89981617728987e-45,-2.57644958197305,8.50259752475549e-22,560,450,"adaptive immune response",147,10,"vasculature development"
+"JAK2",24,-2.78312048908815,2.96833136888303e-43,-2.55162870533705,1.76686272425295e-19,591,516,"adaptive immune response",177,9,"DNA-templated DNA replication"
+"STAT1",23,-3.00259531224611,4.9e-49,-2.95913545239195,2.72203932228045e-44,711,546,"response to virus",230,70,"DNA replication"
