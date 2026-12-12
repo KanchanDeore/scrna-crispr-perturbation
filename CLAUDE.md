@@ -19,8 +19,9 @@ Mixscape knockdown confirmation, pseudobulk DESeq2, and pathway enrichment.
 - Exclude low-count targets (SPI1, MYC) from DE
 
 ## Code structure
-- Numbered scripts in R/: 01_load_data.R, 02_qc.R, 03_cluster.R,
+- Numbered scripts in R/: 00_install.R, 01_load_data.R, 02_qc.R, 03_cluster.R,
   04_mixscape.R, 05_deseq2.R, 06_pathways.R
+- run_all.R runs 01-06 in order (each in a clean environment), then the tests
 - Each script reads its input from data/ and writes outputs to data/ or results/
 - Use here::here() for all paths; never use setwd() or absolute paths
 - set.seed(42) before any random step (PCA, UMAP, clustering, Mixscape)
@@ -44,6 +45,10 @@ Mixscape knockdown confirmation, pseudobulk DESeq2, and pathway enrichment.
 - Required checks: targets are knocked down vs NT; padj values in [0, 1];
   expected output files exist; no NA gene names in DE results
 - Every new script needs at least one test before committing
+- Current suite: 67 tests across test-02-qc.R ... test-06-pathways.R; all must pass
+- Biology checks encode verified findings: JAK2/STAT1 mRNA down in KO; IFNGR1
+  validated by PD-L1 protein loss (its mRNA is not reduced); Hallmark IFN-gamma
+  response NES < 0 at FDR < 0.05 in every KO
 
 ## Honesty rules
 - Never invent or estimate results. Every number in README.md or anywhere

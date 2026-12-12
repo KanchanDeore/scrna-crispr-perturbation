@@ -61,7 +61,12 @@ qc_summary <- data.frame(
   min_genes         = min_genes,
   max_percent_mt    = max_mt,
   median_genes      = median(eccite_qc$nFeature_RNA),
-  median_umis       = median(eccite_qc$nCount_RNA)
+  median_umis       = median(eccite_qc$nCount_RNA),
+  # Evidence the published object was already filtered / demultiplexed
+  raw_min_genes            = min(eccite$nFeature_RNA),
+  raw_max_percent_mt       = round(max(eccite$percent.mt), 2),
+  n_hto_doublet_or_negative = sum(grepl("Doublet|Negative", eccite$MULTI_classification.global)),
+  n_cells_one_guide        = sum(eccite$guide_ID.global == "Singlet")
 )
 print(qc_summary)
 write.csv(qc_summary, here("results", "tables", "qc_summary.csv"), row.names = FALSE)

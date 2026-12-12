@@ -54,6 +54,15 @@ write.csv(as.data.frame.matrix(rep_by_cluster),
           here("results", "tables", "cluster_by_replicate.csv"))
 write.csv(as.data.frame.matrix(group_by_cluster),
           here("results", "tables", "cluster_by_target_group.csv"))
+write.csv(as.data.frame.matrix(phase_by_cluster),
+          here("results", "tables", "cluster_by_phase.csv"))
+
+# Overall replicate proportions (baseline for judging replicate-driven clusters)
+rep_overall <- prop.table(table(eccite$replicate))
+write.csv(data.frame(replicate = names(rep_overall),
+                     n_cells   = as.integer(table(eccite$replicate)),
+                     fraction  = round(as.numeric(rep_overall), 3)),
+          here("results", "tables", "replicate_overall.csv"), row.names = FALSE)
 
 saveRDS(eccite, here("data", "eccite_clustered.rds"))
 print(p_umap)

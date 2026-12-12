@@ -56,6 +56,8 @@ run_de <- function(target) {
   # Sample-level PCA (QC: samples should separate by condition)
   vsd   <- if (nrow(dds) >= 1000) vst(dds, blind = TRUE) else varianceStabilizingTransformation(dds)
   p_pca <- plotPCA(vsd, intgroup = c("condition", "replicate")) + ggtitle(target) + theme_classic()
+  pca_var <- round(100 * attr(plotPCA(vsd, intgroup = c("condition", "replicate"),
+                                      returnData = TRUE), "percentVar"), 1)
 
   sig <- !is.na(df$padj) & df$padj < 0.05
   tg  <- df[df$gene == target, ]
@@ -70,7 +72,9 @@ run_de <- function(target) {
     n_down = sum(sig & df$log2FoldChange < 0),
     n_sig_absLFC1 = sum(sig & abs(df$log2FoldChange) > 1),
     target_log2FC = if (nrow(tg)) tg$log2FoldChange else NA,
-    target_padj   = if (nrow(tg)) tg$padj else NA
+    target_padj   = if (nrow(tg)) tg$padj else NA,
+    pca_PC1_pct_var = pca_var[1],
+    pca_PC2_pct_var = pca_var[2]
   )
   list(res = res, df = df, summary = summary_row, pca = p_pca)
 }
