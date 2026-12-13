@@ -204,9 +204,7 @@ PC1 (82–89% of variance) separates KO from NT; PC2 separates replicates, which
 |---|---|
 | **Automated tests** | 67 `testthat` checks: QC thresholds, knockdown by mRNA and protein, 3 KO + 3 NT pseudobulk design, valid padj, no missing gene names, IFN-γ suppression in every KO |
 | **Reproducibility** | `set.seed(42)` everywhere; Mixscape gave identical counts on rerun; `results/sessionInfo.txt`; one-command `run_all.R` |
-| **Traceable numbers** | Every result reported here comes from a CSV in `results/tables/`, audited with Claude Code against the README (script parameters such as 40 PCs are set in the scripts) |
-| **AI-assisted, human-verified** | Developed with AI assistance (Claude). `CLAUDE.md` sets the rules the assistant must follow: statistical design, FDR cutoff, required tests, and no result unless it comes from an actual run. I reviewed, ran, and tested all code. |
-
+| **Traceable numbers** | Every result reported here comes from a CSV in `results/tables/`, checked against the README (script parameters such as 40 PCs are set in the scripts) 
 ---
 
 ## 7 · Run it yourself
